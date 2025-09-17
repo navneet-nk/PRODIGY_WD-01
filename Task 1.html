@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Landing Page</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      transition: background 0.3s, box-shadow 0.3s;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: #1e1e9c;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem;
+      transition: color 0.3s, transform 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+      transform: scale(1.1);
+    }
+
+    
+    .hero {
+      height: 100vh;
+      background: linear-gradient(to right, #2e2e9c, #4a90e2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    
+    #about {
+      height: 100vh;
+      padding: 80px 20px;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    #about h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #1e1e9c;
+    }
+
+    #about p {
+      max-width: 700px;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    
+    #services {
+      height: 100vh;
+      padding: 80px 20px;
+      background: #ddd;
+      text-align: center;
+    }
+
+    #services h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #1e1e9c;
+    }
+
+    .service-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .service-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 280px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .service-box:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-box h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .service-box p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    
+    #contact {
+      height: 100vh;
+      padding: 80px 20px;
+      background: #bbb;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #1e1e9c;
+    }
+
+    
+    @media(max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #1e1e9c;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        display: none;
+        padding: 20px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+
+      .service-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  
+  <nav id="navbar">
+    <div class="logo">MySite</div>
+    <div class="menu-toggle">☰</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero" id="home">
+    <div>
+      <h1>Welcome to My Landing Page</h1>
+      <p>We build modern, responsive, and interactive websites to help your business grow online.</p>
+    </div>
+  </section>
+
+  
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      We are a creative web development team passionate about building user-friendly, visually appealing, 
+      and high-performance websites. Our goal is to provide solutions that help businesses connect with 
+      their customers online.
+    </p>
+  </section>
+
+ 
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-container">
+      <div class="service-box">
+        <h3>Web Design</h3>
+        <p>Creative and modern web designs tailored to your business needs.</p>
+      </div>
+      <div class="service-box">
+        <h3>Development</h3>
+        <p>High-performance, scalable, and responsive websites built with the latest tech.</p>
+      </div>
+      <div class="service-box">
+        <h3>SEO Optimization</h3>
+        <p>Boost your website ranking and reach more customers with our SEO strategies.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@mysite.com | Phone: +91 9876543210</p>
+  </section>
+
+  <script>
+    
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("nav ul");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
